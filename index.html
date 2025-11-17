@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Buono • Bom Retiro — Lançamento Premium</title>
+  <meta name="description" content="Apartamentos 37 a 45 m² com terraço no Bom Retiro — design premium, lazer completo e investimento inteligente." />
+  <style>
+    /* Luxurious palette + micro-interactions */
+    :root{
+      --bg:#fcfbfc;
+      --card:#ffffff;
+      --muted:#7b7b85;
+      --text:#121217;
+      --accent:#FE33AB; /* pink */
+      --gold:#FECB2B;
+      --glass: rgba(255,255,255,0.6);
+      --radius:16px;
+      --shadow: 0 8px 30px rgba(18,18,23,0.08);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#fffafc 0%, #fbf7fb 60%);color:var(--text);-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px}
+    header img{height:46px}
+    .controls{display:flex;gap:10px;align-items:center}
+    .btn{border-radius:999px;padding:10px 14px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:10px;box-shadow:0 6px 22px rgba(254,51,171,0.08);transition:transform .22s ease, box-shadow .22s ease}
+    .btn:hover{transform:translateY(-4px)}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--gold));color:#111}
+    .btn-ghost{background:transparent;border:1px solid rgba(18,18,23,0.06);}
+
+    .container{max-width:1100px;margin:0 auto;padding:0 18px 120px}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:center;margin-top:6px}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,255,255,0.7));padding:22px;border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(6px);}
+    .kicker{display:inline-block;background:linear-gradient(90deg,var(--accent),var(--gold));color:#111;padding:8px 12px;border-radius:999px;font-weight:900;font-size:12px}
+    h1{margin:12px 0 6px;font-size:28px;line-height:1.02}
+    h1 .accent{background:linear-gradient(90deg,var(--accent),#ff8b6b);-webkit-background-clip:text;background-clip:text;color:transparent}
+    p.lead{color:var(--muted);margin:0;font-size:15px}
+    .hero-cta{display:flex;gap:12px;margin-top:14px}
+    .chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    .chip{background:linear-gradient(180deg,#fff,#fff);padding:8px 12px;border-radius:12px;border:1px solid rgba(0,0,0,0.04);font-weight:800;color:var(--accent)}
+
+    .hero-media{border-radius:14px;overflow:hidden;box-shadow:0 12px 40px rgba(18,18,23,0.08)}
+    .hero-media video, .hero-media img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* CAROUSEL */
+    .carousel{margin-top:22px;border-radius:14px;overflow:hidden}
+    .slides{display:flex;transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+    .slides img{width:100%;flex-shrink:0;height:360px;object-fit:cover}
+    .dots{display:flex;gap:8px;justify-content:center;margin-top:10px}
+    .dot{width:10px;height:10px;border-radius:50%;background:#eee;cursor:pointer;transition:transform .18s}
+    .dot.active{background:var(--accent);transform:scale(1.1)}
+
+    /* Cards and sections */
+    section.card{margin-top:18px;padding:18px;border-radius:14px;background:var(--card);box-shadow:0 10px 30px rgba(10,10,12,0.04)}
+    .muted{color:var(--muted);font-size:13px}
+    .specs b{color:var(--text)}
+
+    /* Testimonials */
+    .testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+    .test{padding:14px;border-radius:12px;background:linear-gradient(180deg,#fff,#fff);border:1px solid rgba(0,0,0,0.03)}
+
+    /* Simulator */
+    .sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    input, select{width:100%;padding:12px;border-radius:10px;border:1px solid #eee;font-size:14px}
+    .result{margin-top:12px;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fff);border:1px solid rgba(0,0,0,0.03)}
+
+    /* Sticky CTA bar */
+    .bottom-bar{position:fixed;left:12px;right:12px;bottom:18px;z-index:120;display:flex;justify-content:center}
+    .bottom-inner{max-width:1100px;width:100%;display:flex;align-items:center;gap:12px}
+    .bar-left{flex:1;padding:12px 16px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--gold));color:#111;font-weight:900;box-shadow:0 10px 30px rgba(254,51,171,0.12)}
+    .bar-right a{background:#fff;padding:12px 16px;border-radius:12px;border:1px solid rgba(0,0,0,0.06);font-weight:900;text-decoration:none}
+
+    /* Animations & reveal */
+    .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease, transform .6s cubic-bezier(.2,.9,.2,1)}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* Dark mode toggle */
+    .theme-toggle{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px;border-radius:999px}
+
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .slides img{height:220px}
+      .sim-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <img src="logo.png" alt="Buono Logo" />
+    <div class="controls">
+      <button class="theme-toggle" id="themeToggle" title="Modo escuro">🌓</button>
+      <a class="btn btn-ghost" href="#simulador">Simular</a>
+      <a class="btn btn-primary" id="topCta" href="https://wa.me/5511949900260?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20Buono%20Bom%20Retiro.%20Quero%20simular%20condi%C3%A7%C3%B5es%20(entrada%2C%20parcelas)%20e%20agendar%20visita.%20Meu%20nome%3A%20">SAIBA MAIS</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card reveal" data-reveal>
+        <span class="kicker">LANÇAMENTO</span>
+        <h1>Buono • <span class="accent">Bom Retiro</span></h1>
+        <p class="lead">Apartamentos com terraço — <strong>37 a 45 m²</strong>. Projeto pensado para conforto, rendimento em locação e ótima liquidez para investidores.</p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" id="mainCta" href="https://wa.me/5511949900260?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20Buono%20Bom%20Retiro.%20Quero%20simular%20condi%C3%A7%C3%B5es%20(entrada%2C%20parcelas)%20e%20agendar%20visita.%20Meu%20nome%3A%20">SAIBA MAIS</a>
+          <a class="btn btn-ghost" href="#simulador">Simular</a>
+        </div>
+
+        <div class="chips">
+          <div class="chip">37–45 m²</div>
+          <div class="chip">Lazer completo</div>
+          <div class="chip">Perto das estações centrais</div>
+        </div>
+
+        <p class="muted" style="margin-top:10px">Unidades na planta, em construção e prontas — cada uma com entrada e parcelas específicas. Clique em SAIBA MAIS para condições e disponibilidade.</p>
+      </div>
+
+      <div class="hero-media reveal" data-reveal>
+        <video autoplay muted loop playsinline src="localizacao.mp4"></video>
+      </div>
+    </section>
+
+    <section class="card reveal" data-reveal>
+      <div class="carousel">
+        <div class="slides" id="slides">
+          <img src="gallery1.png" alt="slide 1" />
+          <img src="gallery2.png" alt="slide 2" />
+          <img src="gallery3.png" alt="slide 3" />
+          <img src="gallery4.png" alt="slide 4" />
+        </div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </section>
+
+    <section class="card reveal" data-reveal>
+      <h3>Detalhes do empreendimento</h3>
+      <p class="muted">Endereço: R. Neves de Carvalho, Bom Retiro. Tipologias: 1 e 2 dormitórios com terraço — <strong>37 a 45 m²</strong>. Vagas, lojas e lazer completo conforme book técnico.</p>
+      <div class="specs">
+        <p><b>Por que esse empreendimento:</b> plantas pensadas para otimizar aluguel e morar, terraço privativo, áreas comuns inteligentes e gestão profissional de locação.</p>
+      </div>
+    </section>
+
+    <section class="card reveal" data-reveal>
+      <h3>Depoimentos</h3>
+      <div class="testimonials">
+        <div class="test">"Comprei para investir e, em pouco tempo, aluguei. Excelente localização." — <b>Mariana R.</b></div>
+        <div class="test">"Planta inteligente e acabamento bom. Atendimento muito ágil." — <b>Lucas P.</b></div>
+        <div class="test">"Equipe me orientou sobre FGTS e financiamento; fechei com subsídio." — <b>Ana S.</b></div>
+      </div>
+    </section>
+
+    <section class="card reveal" id="simulador" data-reveal>
+      <h3>Simulador avançado — configure seu plano</h3>
+      <p class="muted">O valor do imóvel R$279.900 é usado internamente para os cálculos (não exibido ao cliente).</p>
+      <div class="sim-grid">
+        <div>
+          <label class="muted">Entrada (R$)</label>
+          <input id="entrada" type="number" value="2000" />
+        </div>
+        <div>
+          <label class="muted">Parcelas iniciais (n)</label>
+          <input id="nparc" type="number" value="27" />
+        </div>
+        <div>
+          <label class="muted">Valor parcela (R$)</label>
+          <input id="valorparc" type="number" step="0.01" value="650" />
+        </div>
+        <div>
+          <label class="muted">Parcelas anuais (qtd.)</label>
+          <input id="nanuais" type="number" value="2" />
+        </div>
+        <div>
+          <label class="muted">Valor anual (R$)</label>
+          <input id="valoranual" type="number" step="0.01" value="5000" />
+        </div>
+        <div>
+          <label class="muted">Prazo (anos)</label>
+          <select id="prazo"><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option></select>
+        </div>
+        <div>
+          <label class="muted">Juros anual (%)</label>
+          <input id="juros" type="number" step="0.01" value="8.5" />
+        </div>
+        <div>
+          <label class="muted">Financiamento alvo (opcional)</label>
+          <input id="targetFinanciado" type="number" placeholder="ex: 245000" />
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button class="btn btn-primary" id="calc">Calcular</button>
+        <a class="btn btn-ghost" href="/book.pdf" download>Baixar Book</a>
+      </div>
+
+      <div class="result" id="result" style="display:none"></div>
+    </section>
+
+    <section class="card reveal" data-reveal>
+      <h3>Por que investir no Bom Retiro</h3>
+      <ul class="muted">
+        <li><b>Valorização:</b> Região em revitalização com aumento do preço por m².</li>
+        <li><b>Alta procura:</b> Localização estratégica e economia ativa.</li>
+        <li><b>Acessibilidade:</b> Próximo a estações centrais (Luz e outras).</li>
+        <li><b>Potencial:</b> Investimentos em infraestrutura e segurança.</li>
+        <li><b>Polo da moda:</b> Demanda relacionada à indústria têxtil e de moda.</li>
+      </ul>
+    </section>
+
+    <footer style="margin-top:22px;margin-bottom:160px" class="muted small">Dados técnicos e plantas: Book do empreendimento. Material sujeito a alteração. Ao clicar em SAIBA MAIS você será direcionado ao nosso atendimento via WhatsApp.</footer>
+  </main>
+
+  <!-- Sticky CTA bar -->
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <div class="bar-left">Últimas unidades — condições especiais</div>
+      <div class="bar-right"><a href="https://wa.me/5511949900260?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20Buono%20Bom%20Retiro.%20Quero%20simular%20condi%C3%A7%C3%B5es%20(entrada%2C%20parcelas)%20e%20agendar%20visita.%20Meu%20nome%3A%20">SAIBA MAIS</a></div>
+    </div>
+  </div>
+
+  <script>
+    // Theme toggle (dark mode)
+    const toggle = document.getElementById('themeToggle');
+    toggle.addEventListener('click', ()=>{
+      document.documentElement.classList.toggle('dark');
+      if(document.documentElement.classList.contains('dark')){
+        document.documentElement.style.setProperty('--bg','#0f1115');
+        document.documentElement.style.setProperty('--card','#0c0d10');
+        document.documentElement.style.setProperty('--text','#f4f5f7');
+        document.documentElement.style.setProperty('--muted','#b8b8bf');
+      } else {
+        document.documentElement.style.setProperty('--bg','#fcfbfc');
+        document.documentElement.style.setProperty('--card','#ffffff');
+        document.documentElement.style.setProperty('--text','#121217');
+        document.documentElement.style.setProperty('--muted','#7b7b85');
+      }
+    });
+
+    // Scroll reveal
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    },{threshold:0.12});
+    document.querySelectorAll('[data-reveal]').forEach(el=> obs.observe(el));
+
+    // Carousel
+    (function(){
+      const slides = document.getElementById('slides');
+      const imgs = slides.querySelectorAll('img');
+      const dots = document.getElementById('dots');
+      let idx=0; const total=imgs.length;
+      for(let i=0;i<total;i++){ const d=document.createElement('div'); d.className='dot'+(i===0?' active':''); d.dataset.i=i; dots.appendChild(d); }
+      function go(i){ idx=(i+total)%total; slides.style.transform = `translateX(-${idx*100}%)`; Array.from(dots.children).forEach((d,ii)=> d.className = 'dot'+(ii===idx?' active':'')); }
+      let timer = setInterval(()=> go(idx+1),3500);
+      dots.addEventListener('click', e=>{ if(e.target.dataset && e.target.dataset.i!==undefined){ clearInterval(timer); go(Number(e.target.dataset.i)); timer=setInterval(()=> go(idx+1),3500); } });
+    })();
+
+    // Simulator advanced (PRICE monthly approximation for financed amount)
+    function fmt(v){ return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+    document.getElementById('calc').addEventListener('click', ()=>{
+      const base = 279900;
+      const entrada = Number(document.getElementById('entrada').value) || 0;
+      const nparc = Number(document.getElementById('nparc').value) || 0;
+      const valorparc = Number(document.getElementById('valorparc').value) || 0;
+      const nanuais = Number(document.getElementById('nanuais').value) || 0;
+      const vanual = Number(document.getElementById('valoranual').value) || 0;
+      const outros = 0;
+      const prazo = Number(document.getElementById('prazo').value) || 20;
+      const juros = Number(document.getElementById('juros').value) || 8.5;
+      const target = Number(document.getElementById('targetFinanciado').value) || null;
+
+      const paidInstall = nparc * valorparc;
+      const paidAnnual = nanuais * vanual;
+      const financed = Math.max(0, base - entrada - paidInstall - paidAnnual - outros);
+
+      const months = prazo * 12;
+      const monthlyRate = Math.pow(1 + juros/100, 1/12) - 1;
+      let pmt = 0; if(monthlyRate>0 && months>0){ pmt = (monthlyRate * financed) / (1 - Math.pow(1 + monthlyRate, -months)); } else { pmt = financed / months; }
+
+      const totalPaid = entrada + paidInstall + paidAnnual + (pmt * months);
+      let adjustHtml = '';
+      if(target){ const diff = financed - target; if(Math.abs(diff)<1){ adjustHtml = `<p style="color:green"><b>Plano bate com o financiamento desejado: ${fmt(target)}</b></p>`;} else if(diff>0){ adjustHtml = `<p class="muted">Para alcançar ${fmt(target)} você precisa aumentar o pagamento inicial em <b>${fmt(diff)}</b>.</p>`;} else { adjustHtml = `<p class="muted">Seu plano resulta em financiamento ${fmt(financed)} — ${fmt(Math.abs(diff))} abaixo do objetivo.</p>`;} }
+
+      const html = `
+        <p><b>Resumo</b></p>
+        <p class="muted">Entrada: ${fmt(entrada)} • ${nparc} x ${fmt(valorparc)} • ${nanuais} anuais de ${fmt(vanual)}</p>
+        <p><b>Financiamento estimado:</b> ${fmt(financed)}</p>
+        <p><b>Prestação estimada (mensal):</b> ${fmt(pmt)}</p>
+        ${adjustHtml}
+        <div style="margin-top:10px"><a class="btn btn-primary" href="https://wa.me/5511949900260?text=Ol%C3%A1%2C%20gostaria%20de%20confirmar%20minha%20simula%C3%A7%C3%A3o%20do%20Buono.%20Meu%20nome:%20">CONFIRMAR NO WHATS</a></div>
+      `;
+
+      const res = document.getElementById('result'); res.innerHTML = html; res.style.display='block'; res.classList.add('reveal'); setTimeout(()=> res.classList.add('visible'),20);
+    });
+  </script>
+</body>
+</html>
